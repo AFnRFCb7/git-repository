@@ -16,7 +16,7 @@
                                 } @set :
                                     {
                                         init =
-                                            { failure , pid , pkgs , resources , root , sequential , wrap } @primary :
+                                            { failure , pid , pkgs , resources , root , seed , sequential , wrap } @primary :
                                                 let
                                                     application =
                                                         pkgs.writeShellApplication
@@ -79,6 +79,7 @@
                                             resolutions ? "791d986b" ,
                                             resources ?  "5d81ce2a" ,
                                             root ? "801e9b6b" ,
+                                            seed ? "c1887a05" ,
                                             setup ? "5b20c075" ,
                                             sequential ? "2702a2cf" ,
                                             wrap ? "63270f12"
@@ -96,7 +97,7 @@
                                                                         runtimeInputs = [ pkgs.coreutils failure ] ;
                                                                         text =
                                                                             let
-                                                                                init = instance.init { failure = failure ; pid = pid ; pkgs = pkgs ; resources = resources ; root = root ; sequential = sequential ; wrap = wrap ; } ;
+                                                                                init = instance.init { failure = failure ; pid = pid ; pkgs = pkgs ; resources = resources ; root = root ; seed = seed ; sequential = sequential ; wrap = wrap ; } ;
                                                                                 instance =
                                                                                     implementation
                                                                                         {
